@@ -1,0 +1,14 @@
+services:
+  nginx:
+    build: .
+    container_name: nginx
+    network_mode: host
+    volumes:
+      - ./logs:/var/log/nginx
+      - .:/etc/nginx
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"

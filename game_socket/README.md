@@ -1,0 +1,1 @@
+Socket need run directly in server. No need to use docker 

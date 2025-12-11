@@ -1,0 +1,1 @@
+To get another files of nginx, can mount volume or install directly.

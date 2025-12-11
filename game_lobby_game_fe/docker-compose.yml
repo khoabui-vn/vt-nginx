@@ -1,0 +1,17 @@
+services:
+  nginx:
+    build: .
+    container_name: nginx
+    network_mode: host
+    volumes:
+      - ./logs:/var/log/nginx
+      - .:/etc/nginx
+      - ../game-lobby.vortechinc.io:/var/www/game-lobby.vortechinc.io
+      - ../live-game.vortechinc.io:/var/www/live-game.vortechinc.io
+      - ../game-info:/var/www/game-info
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
